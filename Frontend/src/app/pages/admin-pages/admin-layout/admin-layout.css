@@ -1,0 +1,259 @@
+.admin-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #193B56;
+    color: white;
+    padding: 24px 16px;
+    box-sizing: border-box;
+
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px 12px 28px;
+    margin: -20px -16px 0;
+
+    border-bottom: 1px solid #345570;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background-color: #ff7900;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon svg {
+    width: 25px;
+    height: 25px;
+    color: white;
+}
+
+.sidebar-logo h2 {
+    margin: 0;
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.sidebar-logo h2 span {
+    color: #ff7900;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f7fa;
+}
+
+.page-content {
+    width: 100%;
+    min-width: 0;
+    padding: 30px;
+    background-color: #f5f7fa;
+    box-sizing: border-box;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.sidebar nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.sidebar nav a svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar nav a.active {
+    background-color: #315570;
+    color: white;
+    border-left: 4px solid #ff7900;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    background: transparent;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.logout-btn:hover {
+    background-color: #345671;
+}
+
+.logout-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+.navbar-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    width: 400px;
+}
+
+.navbar-search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+}
+
+.navbar-search svg {
+    width: 20px;
+    color: #94a3b8;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification-btn {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.notification-btn svg {
+    width: 20px;
+    height: 20px;
+    color: #64748b;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #142D4E;
+    font-weight: 600;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: #d9f5f1;
+    color: #009688;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* top navbar */
+
+.top-navbar {
+    width: 100%;
+    height: 80px;
+    padding: 0 32px;
+    background-color: white;
+    border-bottom: 1px solid #e2e8f0;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar-title svg {
+    width: 25px;
+    height: 25px;
+    color: #193b56;
+}
+
+.navbar-title h3 {
+    margin: 0;
+    color: #193b56;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.navbar-title span {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.admin-badge {
+    background-color: #e0f2fe;
+    color: #193b56;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+

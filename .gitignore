@@ -1,0 +1,14 @@
+# Sensitive files
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies
+node_modules/
+dist/
+.angular/
+
+# Secret files
+secrets/
+*.pem
+*.key

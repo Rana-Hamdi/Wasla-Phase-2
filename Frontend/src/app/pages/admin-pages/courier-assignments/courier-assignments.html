@@ -1,0 +1,115 @@
+<section class="assignments-page">
+  <header class="page-heading">
+    <div>
+      <h1>Courier Assignments</h1>
+      <p>Assign delivery orders to couriers and manage existing assignments.</p>
+    </div>
+    <button type="button" class="primary-btn" (click)="openAssign()">+ Assign Order</button>
+  </header>
+
+  @if (successMessage()) {
+    <div class="notice success" role="status">{{ successMessage() }} <button type="button" (click)="successMessage.set('')">×</button></div>
+  }
+  @if (errorMessage()) {
+    <div class="notice error" role="alert">{{ errorMessage() }} <button type="button" (click)="loadData()">Retry</button></div>
+  }
+
+  <div class="stats">
+    <div class="stat-card"><span>Total Assignments</span><strong>{{ assignments().length }}</strong></div>
+    <div class="stat-card"><span>Active Assignments</span><strong>{{ activeAssignments().length }}</strong></div>
+    <div class="stat-card"><span>Pending Orders</span><strong>{{ pendingOrders().length }}</strong></div>
+  </div>
+
+  <section class="panel">
+    <div class="toolbar">
+      
+      <input type="text" placeholder="Search by Order ID" [ngModel]="searchOrderId()" (ngModelChange)="searchOrderId.set($event)">
+      <input type="text" placeholder="Search by Courier ID" [ngModel]="searchCourierId()" (ngModelChange)="searchCourierId.set($event)">
+    
+    <select aria-label="Filter assignment status" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+        <option value="all">All statuses</option>
+        <option value="pending">Pending</option>
+        <option value="accepted">Accepted</option>
+        <option value="declined">Declined</option>
+        <option value="reassigned">Reassigned</option>
+      </select>
+      <button type="button" class="refresh-btn" (click)="loadData()">Refresh</button>
+    </div>
+
+    @if (loading()) {
+      <div class="empty">Loading courier assignments...</div>
+    } @else if (!errorMessage()) {
+      <div class="table-scroll">
+        <table>
+          <thead><tr>
+            <th>Assignment ID</th><th>Order</th><th>Customer</th><th>Courier ID</th>
+            <th>Assigned By</th><th>Assigned At</th><th>Status</th><th>Action</th>
+          </tr></thead>
+          <tbody>
+            @for (a of filteredAssignments(); track a.id) {
+              <tr>
+                <td class="strong">#{{ a.id }}</td>
+                <td><span class="strong">#{{ a.order_id }}</span><small>{{ orderFor(a.order_id)?.tracking_number || '—' }}</small></td>
+                <td>{{ orderFor(a.order_id)?.customer_name || '—' }}</td>
+                <td>#{{ a.courier_id }}</td>
+                <td>#{{ a.assigned_by }}</td>
+                <td>{{ a.assigned_at | date:'dd MMM yyyy, h:mm a' }}</td>
+                <td><span class="badge" [class]="a.status">{{ a.status }}</span></td>
+                <td>
+                  @if (a.status === 'pending' || a.status === 'accepted') {
+                    <button type="button" class="secondary-btn" (click)="openReassign(a)">Reassign</button>
+                  } @else { <span class="muted">—</span> }
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="8" class="empty">No assignments found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  @if (showForm) {
+    <div class="modal-backdrop" (click)="closeForm()">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" (click)="$event.stopPropagation()">
+        <div class="modal-heading">
+          <h2 id="modal-title">{{ formMode === 'assign' ? 'Assign Order' : 'Reassign Order' }}</h2>
+          <button type="button" aria-label="Close" class="close-btn" (click)="closeForm()">×</button>
+        </div>
+        <form (ngSubmit)="saveAssignment()">
+          <label for="order-id">Order</label>
+          @if (formMode === 'assign') {
+            <select id="order-id" name="orderId" required [(ngModel)]="formOrderId">
+              <option [ngValue]="null" disabled>Select a pending order</option>
+              @for (o of pendingOrders(); track o.id) {
+                <option [ngValue]="o.id">#{{ o.id }} — {{ o.tracking_number }} — {{ o.customer_name }}</option>
+              }
+            </select>
+          } @else {
+            <input id="order-id" [value]="formOrderId" type="number" disabled />
+          }
+
+         <label for="courier">Select Courier</label>
+
+          <select id="courier" name="courierId" [(ngModel)]="formCourierId" required>
+            <option [ngValue]="null">Select a courier</option>
+
+            @for (courier of couriers(); track courier.id) {
+              <option [ngValue]="courier.id"> {{ courier.full_name }} (ID: {{ courier.id }}) </option>
+            }
+            
+          </select>
+
+          @if (formError) { <p class="form-error" role="alert">{{ formError }}</p> }
+          <div class="modal-actions">
+            <button type="button" class="secondary-btn" [disabled]="saving()" (click)="closeForm()">Cancel</button>
+            <button type="submit" class="primary-btn" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : (formMode === 'assign' ? 'Assign Courier' : 'Reassign Courier') }}
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+</section>
