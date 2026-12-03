@@ -192,6 +192,7 @@ func (h *OrderHandler) DeleteOrderHandler(res http.ResponseWriter, req *http.Req
 		"message": "Order deleted successfully",
 	})
 }
+
 func (h *OrderHandler) CancelOrderHandler(res http.ResponseWriter, req *http.Request) {
 	user, ok := middleware.GetUser(req)
 	if !ok {

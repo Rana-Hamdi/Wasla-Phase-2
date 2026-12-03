@@ -9,8 +9,7 @@ import (
 
 func OrdersListByRole(service *OrderService, adminHandler http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		user, ok := middleware.GetUser(r)
-
+		user, ok := middleware.GetUser(r)			
 		if !ok {
 			http.Error(w, "Login required", http.StatusUnauthorized)
 			return

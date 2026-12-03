@@ -20,10 +20,7 @@ func NewRepository(db *pgxpool.Pool) *Repository {
 // GetAssignedOrders returns orders assigned to the specified courier.
 // Pending assignments can be accepted or declined.
 // Accepted assignments can proceed through delivery.
-func (r *Repository) GetAssignedOrders(
-	ctx context.Context,
-	courierID int64,
-) ([]CourierAssignedOrder, error) {
+func (r *Repository) GetAssignedOrders(ctx context.Context, courierID int64) ([]CourierAssignedOrder, error) {
 
 	query := `
 		SELECT

@@ -13,10 +13,6 @@ type OrderRepository struct {
 	DB *pgxpool.Pool
 }
 
-type orderScanner interface {
-	Scan(dest ...any) error
-}
-
 // get all order
 func (r *OrderRepository) GetAllOrders() ([]Order, error) {
 	query := `
@@ -181,13 +177,16 @@ func (r *OrderRepository) CreateOrder(order *Order) error {
 	)
 
 	if err != nil {
+		// error for PostgreSQL
 		var pgErr *pgconn.PgError
 
 		if errors.As(err, &pgErr) {
+			// 23503 => Foreign Key Violation
 			if pgErr.Code == "23503" && pgErr.ConstraintName == "orders_business_user_id_fkey" {
 				return ErrBusinessUserNotFound
 			}
 
+			// 23505 => Unique Violation
 			if pgErr.Code == "23505" && pgErr.ConstraintName == "orders_tracking_number_key" {
 				return ErrTrackingNumberExists
 			}
@@ -241,6 +240,7 @@ func (r *OrderRepository) DeleteOrder(id int) error {
 
 	return nil
 }
+
 func (r *OrderRepository) CancelPendingOrder(id int, businessUserID int64) (bool, error) {
 	query := `
 		UPDATE orders
