@@ -1,0 +1,27 @@
+version: "3.9"
+services:
+  database:
+    container_name: wasla-db
+    image: rokayamaged/wasla-database:phase2
+    ports:
+      - "5432:5432"
+    networks:
+      - wasla-network
+    volumes:
+      - wasla-data:/var/lib/postgresql/data
+    secrets:
+      - wasla_db_password
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/wasla_db_password
+      POSTGRES_USER: wasla_user
+      POSTGRES_DB: wasla_db    
+
+networks:
+  wasla-network: {}
+
+volumes:
+  wasla-data: {}  
+
+secrets:
+  wasla_db_password:
+    file: ./Database/db_password.txt

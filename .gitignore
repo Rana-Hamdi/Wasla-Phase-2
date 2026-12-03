@@ -12,3 +12,5 @@ dist/
 secrets/
 *.pem
 *.key
+
+database/db_password.txt
