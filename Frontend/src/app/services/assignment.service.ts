@@ -22,7 +22,7 @@ export class AssignmentService {
   }
 
   getCouriers(): Observable<Courier[]> {
-    return this.http.get<Courier[]>('http://localhost:8080/api/couriers', { headers: this.authHeaders()});
+    return this.http.get<Courier[]>('/api/couriers', { headers: this.authHeaders() });
   }
 
   assign(orderId: number, courierId: number, adminId: number): Observable<void> {
