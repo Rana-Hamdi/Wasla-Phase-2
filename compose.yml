@@ -14,7 +14,18 @@ services:
     environment:
       POSTGRES_PASSWORD_FILE: /run/secrets/wasla_db_password
       POSTGRES_USER: wasla_user
-      POSTGRES_DB: wasla_db    
+      POSTGRES_DB: wasla_db
+
+  backend:
+    container_name: backend-cont
+    image: mayas20/backend-image:v2
+    ports:
+      - "8081:8080"
+    networks:
+      - wasla-network
+    secrets:
+      - dbsecret
+      - jwtsecret
 
 networks:
   wasla-network: {}
@@ -25,3 +36,7 @@ volumes:
 secrets:
   wasla_db_password:
     file: ./Database/db_password.txt
+  dbsecret:
+    file: ./Backend/db_secret.txt
+  jwtsecret:
+    file: ./Backend/jwt_secret.txt
