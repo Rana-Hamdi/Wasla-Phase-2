@@ -1,0 +1,131 @@
+WASLA PHASE 2 - MANUAL DEPLOYMENT
+
+1. building and downloading images
+
+#build the frontend image
+podman build -t wasla-frontend:1.0 ./Frontend
+
+#pull the backend image from Docker Hub
+podman pull docker.io/mayas20/backend-image:v2
+
+#pull the database image from Docker Hub
+podman pull docker.io/rokayamaged/wasla-database:phase2
+
+#list available images
+podman images
+
+2. creating the network and volume
+
+#create a shared network for the containers
+podman network create wasla-network
+
+#list available networks
+podman network ls
+
+#create a persistent volume for the database
+podman volume create wasla-data
+
+#list available volumes
+podman volume ls
+
+3. creating the secrets
+
+#create the database password secret
+podman secret create wasla_db_password secrets/db_password.txt
+
+#create the backend database connection secret
+podman secret create dbsecret secrets/db_secret.txt
+
+#create the JWT secret
+podman secret create jwtsecret secrets/jwt_secret.txt
+
+#list available secrets
+podman secret ls
+
+4. running the database container
+
+#create and run the database container
+podman run -d --name wasla-db --network wasla-network -p 5432:5432 -v wasla-data:/var/lib/postgresql/data --secret wasla_db_password,type=mount -e POSTGRES_PASSWORD_FILE=/run/secrets/wasla_db_password -e POSTGRES_USER=wasla_user -e POSTGRES_DB=wasla_db docker.io/rokayamaged/wasla-database:phase2
+
+#check the database logs
+podman logs wasla-db
+
+#verify the database tables
+podman exec wasla-db psql -U wasla_user -d wasla_db -c "\dt"
+
+5. running the backend container
+
+#create and run the backend container
+podman run -d --name backend-cont --network wasla-network -p 8081:8080 --secret dbsecret,type=env,target=DATABASE_URL --secret jwtsecret,type=env,target=JWT_SECRET docker.io/mayas20/backend-image:v2
+
+#check the backend logs
+podman logs backend-cont
+
+
+6. running the frontend container
+
+#create and run the frontend container
+podman run -d --name wasla-frontend-container --network wasla-network -p 4200:8080 wasla-frontend:1.0
+
+#check the frontend logs
+podman logs wasla-frontend-container
+
+
+7. verifying the deployment
+
+#list all running containers
+podman ps
+
+#inspect the shared network
+podman network inspect wasla-network
+
+#list port mappings
+podman port -a
+
+#open the website in the browser
+http://127.0.0.1:4200
+
+#test the website 
+- register a business account
+- log in using the registered account
+- create an order 
+
+8. pushing the frontend image to Docker Hub
+
+#login to Docker Hub using an access token
+podman login docker.io -u ranahamdi123
+
+#tag the frontend image
+podman tag wasla-frontend:1.0 docker.io/ranahamdi123/wasla-frontend:phase2
+
+#push the frontend image
+podman push docker.io/ranahamdi123/wasla-frontend:phase2
+
+#Docker Hub repository
+https://hub.docker.com/r/ranahamdi123/wasla-frontend
+
+
+9. verifying data persistence
+
+#inspect the persistent volume
+podman volume inspect wasla-data
+
+#check the existing registered users
+podman exec wasla-db psql -U wasla_user -d wasla_db -c "SELECT id, email FROM users;"
+
+#stop the original database container
+podman stop wasla-db
+
+#create a temporary container using the same volume
+podman run -d --name test-volume -v wasla-data:/var/lib/postgresql/data --secret wasla_db_password,type=mount -e POSTGRES_PASSWORD_FILE=/run/secrets/wasla_db_password -e POSTGRES_USER=wasla_user -e POSTGRES_DB=wasla_db docker.io/rokayamaged/wasla-database:phase2
+
+#verify that the registered users still exist
+podman exec test-volume psql -U wasla_user -d wasla_db -c "SELECT id, email FROM users;"
+
+#stop and remove the temporary container
+podman stop test-volume
+podman rm test-volume
+
+#restart the original database container
+podman start wasla-db
+
