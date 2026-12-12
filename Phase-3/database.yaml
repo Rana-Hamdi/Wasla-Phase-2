@@ -1,0 +1,70 @@
+
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  name: database
+
+spec:
+  replicas: 1
+  selector:
+    name: database
+
+  strategy:
+    type: Recreate
+
+  template:
+    metadata:
+      labels:
+        name: database
+
+    spec:
+      containers:
+        - name: postgresql
+          image: image-registry.openshift-image-registry.svc:5000/openshift/postgresql:15-el9
+
+          ports:
+            - containerPort: 5432
+
+          resources:
+            limits:
+              memory: 512Mi
+
+          env:
+            - name: POSTGRESQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: database
+                  key: database-user
+
+            - name: POSTGRESQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: database
+                  key: database-password
+
+            - name: POSTGRESQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: database
+                  key: database-name
+
+          volumeMounts:
+            - name: database-data
+              mountPath: /var/lib/pgsql/data
+
+      volumes:
+        - name: database-data
+          persistentVolumeClaim:
+            claimName: database
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: database
+spec:
+  selector:
+    name: database
+  ports:
+    - port: 5432
+      targetPort: 5432

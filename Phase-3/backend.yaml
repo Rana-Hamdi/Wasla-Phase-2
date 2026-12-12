@@ -1,0 +1,37 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wasla-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wasla-backend
+  template:
+    metadata:
+      labels:
+        app: wasla-backend
+    spec:
+      containers:
+        - name: backend
+          image: mayas20/backend-image:v2
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: wasla-backend-secrets
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-cont
+spec:
+  selector:
+    app: wasla-backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+
