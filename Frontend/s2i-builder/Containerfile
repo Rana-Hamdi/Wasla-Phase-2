@@ -1,6 +1,7 @@
+
 FROM docker.io/library/node:24-bookworm-slim
 
-USER root
+USER 0
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends nginx \
@@ -21,5 +22,7 @@ WORKDIR /tmp/src
 LABEL io.openshift.s2i.scripts-url="image:///usr/libexec/s2i"
 
 EXPOSE 8080
+
+USER 1001
 
 CMD ["/usr/libexec/s2i/run"]

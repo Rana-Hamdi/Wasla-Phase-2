@@ -1,6 +1,5 @@
-﻿FROM docker.io/library/golang:1.27.3
-
-USER root
+﻿
+FROM docker.io/library/golang:1.27.3
 
 RUN mkdir -p /usr/libexec/s2i
 
@@ -13,5 +12,7 @@ RUN chmod 755 /usr/libexec/s2i/assemble \
 WORKDIR /tmp/src
 
 LABEL io.openshift.s2i.scripts-url="image:///usr/libexec/s2i"
+
+USER 1001
 
 CMD ["/usr/libexec/s2i/run"]
