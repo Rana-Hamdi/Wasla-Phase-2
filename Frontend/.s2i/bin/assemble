@@ -15,6 +15,5 @@ npm run build
 
 echo "Preparing frontend files..."
 mkdir -p /opt/wasla/www
-cp -a dist/wasla-frontend/browser/. /opt/wasla/www/
-
+cp -r dist/wasla-frontend/browser/. /opt/wasla/www/
 echo "Frontend build completed successfully."
