@@ -13,4 +13,4 @@ secrets/
 *.pem
 *.key
 
-database/db_password.txt
+/secrets
