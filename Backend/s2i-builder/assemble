@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+echo "S2I: invoking Wasla backend assemble script..."
+
+if [ ! -x /tmp/src/.s2i/bin/assemble ]; then
+    echo "ERROR: Application assemble script not found or not executable."
+    exit 1
+fi
+
+exec /tmp/src/.s2i/bin/assemble

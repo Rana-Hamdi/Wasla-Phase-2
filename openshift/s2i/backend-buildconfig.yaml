@@ -1,0 +1,28 @@
+﻿
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: wasla-backend
+  labels:
+    app: wasla
+    component: backend
+spec:
+  runPolicy: Serial
+  source:
+    type: Git
+    git:
+      uri: https://github.com/Rana-Hamdi/Wasla-Phase-2
+      ref: main
+    contextDir: Backend
+  strategy:
+    type: Source
+    sourceStrategy:
+      from:
+        kind: ImageStreamTag
+        name: wasla-go-s2i:1.27.3
+        namespace: rokaya-maged-dev
+  output:
+    to:
+      kind: ImageStreamTag
+      name: wasla-backend:latest
+  triggers: []

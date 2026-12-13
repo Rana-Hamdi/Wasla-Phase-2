@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+echo "S2I: invoking Wasla backend run script..."
+
+if [ ! -x /tmp/src/.s2i/bin/run ]; then
+    echo "ERROR: Application run script not found or not executable."
+    exit 1
+fi
+
+exec /tmp/src/.s2i/bin/run

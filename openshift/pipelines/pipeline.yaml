@@ -1,0 +1,26 @@
+
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: wasla-s2i-pipeline
+  labels:
+    app: wasla
+spec:
+  description: Builds the Wasla backend and frontend using OpenShift S2I.
+
+  tasks:
+    - name: build-backend
+      taskRef:
+        name: start-s2i-build
+      params:
+        - name: buildconfig
+          value: wasla-backend
+
+    - name: build-frontend
+      runAfter:
+        - build-backend
+      taskRef:
+        name: start-s2i-build
+      params:
+        - name: buildconfig
+          value: wasla-frontend

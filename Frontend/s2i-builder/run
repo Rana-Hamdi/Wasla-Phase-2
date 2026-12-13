@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+echo "S2I: invoking Wasla frontend run script..."
+
+if [ ! -f /tmp/src/.s2i/bin/run ]; then
+    echo "ERROR: Application run script not found."
+    exit 1
+fi
+
+exec bash /tmp/src/.s2i/bin/run

@@ -1,0 +1,37 @@
+
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: start-s2i-build
+  labels:
+    app: wasla
+spec:
+  description: Starts an OpenShift S2I build and waits for it to finish.
+
+  params:
+    - name: buildconfig
+      type: string
+      description: Name of the OpenShift BuildConfig to start.
+
+  steps:
+    - name: start-and-follow-build
+      image: quay.io/openshift/origin-cli:4.19
+      script: |
+        #!/bin/sh
+        set -eu
+
+        TOKEN=$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)
+        CA=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+
+        echo "Authenticating with OpenShift..."
+        oc login "https://${KUBERNETES_SERVICE_HOST}:${KUBERNETES_SERVICE_PORT_HTTPS}" \
+          --token="${TOKEN}" \
+          --certificate-authority="${CA}"
+
+        echo "Starting S2I build: $(params.buildconfig)"
+
+        oc start-build "$(params.buildconfig)" \
+          --follow \
+          --wait
+
+        echo "S2I build completed successfully: $(params.buildconfig)"

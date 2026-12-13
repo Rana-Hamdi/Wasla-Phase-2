@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+
+echo "Starting Wasla frontend with Nginx..."
+
+exec nginx -g "daemon off;"

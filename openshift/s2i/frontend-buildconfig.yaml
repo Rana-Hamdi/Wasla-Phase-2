@@ -1,0 +1,27 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: wasla-frontend
+  labels:
+    app: wasla
+    component: frontend
+spec:
+  runPolicy: Serial
+  source:
+    type: Git
+    git:
+      uri: https://github.com/Rana-Hamdi/Wasla-Phase-2
+      ref: main
+    contextDir: Frontend
+  strategy:
+    type: Source
+    sourceStrategy:
+      from:
+        kind: ImageStreamTag
+        name: wasla-frontend-s2i:node24
+        namespace: rokaya-maged-dev
+  output:
+    to:
+      kind: ImageStreamTag
+      name: wasla-frontend:latest
+  triggers: []

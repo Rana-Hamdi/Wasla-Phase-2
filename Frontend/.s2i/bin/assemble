@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+
+echo "Starting Wasla frontend S2I assemble..."
+
+cd /tmp/src
+
+export npm_config_cache=/tmp/npm-cache
+
+echo "Installing dependencies..."
+npm ci
+
+echo "Building Angular application..."
+npm run build
+
+echo "Preparing frontend files..."
+mkdir -p /opt/wasla/www
+cp -a dist/wasla-frontend/browser/. /opt/wasla/www/
+
+echo "Frontend build completed successfully."

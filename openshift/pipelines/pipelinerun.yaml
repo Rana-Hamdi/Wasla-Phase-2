@@ -1,0 +1,13 @@
+
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: wasla-s2i-build-run
+  labels:
+    app: wasla
+spec:
+  pipelineRef:
+    name: wasla-s2i-pipeline
+
+  taskRunTemplate:
+    serviceAccountName: pipeline
